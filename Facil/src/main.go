@@ -1,10 +1,18 @@
 package main
 
-import "fmt"
+//import "fmt"
+
+import (
+	"fmt"
+
+	"github.com/fatih/color"
+)
 
 func main() {
 	//Saludo inicial
 	fmt.Println("Hola mundo")
+
+	color.Cyan("Hola mundo en azul!")
 
 	//Constantes
 	const pi float64 = 3.14
