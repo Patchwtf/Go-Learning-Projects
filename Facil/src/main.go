@@ -41,4 +41,13 @@ func main() {
 	areaCuadrado := base * altura
 
 	fmt.Println("El area del cuadrado es:", areaCuadrado)
+
+	//Operaciones Logicas
+
+	esVerdadero := (5 > 1) && (4 > 2)
+	esFalso := (5 > 1) || (2 > 4)
+
+	color.Red("Primero es", esVerdadero)
+	color.Green("\nSegundo es", esFalso)
+	fmt.Println("\n", esVerdadero)
 }
