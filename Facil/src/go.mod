@@ -1,4 +1,4 @@
-module hola
+module miPaquete
 
 go 1.22
 
