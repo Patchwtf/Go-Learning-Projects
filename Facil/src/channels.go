@@ -1,22 +1,42 @@
 package main
 
-import (
-	"fmt"
-	"time"
-)
+import "fmt"
 
-func say(texto string, c chan string) {
-	c <- texto
-	time.Sleep(1 * time.Second)
-	fmt.Println("Adios! ")
+func message(msg string, c chan string) {
+	c <- msg
 }
 
 func main() {
-	c := make(chan string)
+	c := make(chan string, 2)
+	c <- "Mensaje 1"
+	c <- "Mensaje 2"
 
-	fmt.Println("Hola")
-	fmt.Println("Antes")
-	go say("Mundo!", c)
-	fmt.Println(<-c)
-	fmt.Println("Después")
+	fmt.Println(len(c), cap(c)) // Imprime la cantidad de elementos en el canal
+
+	//Range y close
+
+	close(c)
+
+	//c <- "Mensaje 3" // No se puede enviar a un canal cerrado
+
+	for msg := range c {
+		fmt.Println(msg)
+	}
+
+	//Select
+
+	email1 := make(chan string)
+	email2 := make(chan string)
+
+	go message("Canal 1", email1)
+	go message("Canal 2", email2)
+
+	for i := 0; i < 2; i++ {
+		select {
+		case msg1 := <-email1:
+			fmt.Println("Recibido mail 1:", msg1)
+		case msg2 := <-email2:
+			fmt.Println("Recibido mail 2:", msg2)
+		}
+	}
 }
